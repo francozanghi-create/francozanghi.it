@@ -210,8 +210,7 @@ function mostra(){
 function aiuto(t){let d=document.getElementById("aiuto");if(!d){d=document.createElement("div");d.id="aiuto";d.className="porta";document.body.appendChild(d)}
  d.innerHTML='<div class="scatola" style="text-align:left"><div class="marchio">Come installarla</div><p style="line-height:1.6;margin:1em 0">'+t+'</p><button class="bottone" onclick="this.closest(\'.porta\').hidden=true">Ho capito</button></div>';d.hidden=false}
 setTimeout(mostra,800);
-</script>
-<script data-goatcounter="https://francozanghi.goatcounter.com/count" async src="//gc.zgo.at/count.js">
+
 // FILO DIRETTO CON L'AUTORE
 const FILO="https://script.google.com/macros/s/AKfycbzc09FQu31OP3k_ne4h_tgC5MQcxfjRWKrlx-r6BgIenML6DBN-C9jsswrl44df5lzNhg/exec";
 function filoId(){let i=mem.get("lettore",null);if(!i){const a=new Uint8Array(16);crypto.getRandomValues(a);i="L"+[...a].map(x=>x.toString(16).padStart(2,"0")).join("");mem.set("lettore",i)}return i}
@@ -227,5 +226,6 @@ $("fInvia").onclick=()=>{const t=$("fTesto").value.trim(),n=$("fNome").value.tri
  .catch(()=>{$("fEsito").textContent="Invio non riuscito, riprova tra poco."}).finally(()=>{$("fInvia").disabled=false})};
 filoCarica();
 </script>
+<script data-goatcounter="https://francozanghi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
