@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Più vero di una serie — l'audiolibro</title>
+<style>
+:root{--rosso:#e50914;--fondo:#0b0b0d;--testo:#f2f2f2;--grigio:#a3a3a3}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo);color:var(--testo);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:inherit}
+.testata{position:relative;min-height:62vh;display:flex;align-items:flex-end;padding:7vh 5vw 5vh;
+  background:linear-gradient(90deg,rgba(11,11,13,.96) 0%,rgba(11,11,13,.75) 45%,rgba(11,11,13,.2) 100%),url("img/sfondo.jpg") center/cover no-repeat}
+.testata::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,var(--fondo))}
+.contenuto{position:relative;z-index:1;display:flex;gap:4vw;align-items:flex-end;flex-wrap:wrap}
+.libro{width:min(220px,42vw);box-shadow:0 20px 50px rgba(0,0,0,.7);border-radius:4px}
+.marchio{color:var(--rosso);font-weight:800;letter-spacing:.18em;font-size:.8rem;text-transform:uppercase}
+h1{font-size:clamp(2rem,5.5vw,4rem);margin:.2em 0 .1em;line-height:1}
+.sotto{color:var(--grigio);font-size:1.05rem;max-width:560px;line-height:1.5}
+.dati{margin:.8em 0 1.2em;color:#d0d0d0;font-size:.95rem}
+.dati b{color:#46d369}
+.bottone{display:inline-flex;align-items:center;gap:.6em;background:#fff;color:#000;border:0;border-radius:4px;padding:.75em 1.6em;font-size:1.05rem;font-weight:700;cursor:pointer}
+.bottone.secondario{background:rgba(109,109,110,.7);color:#fff;margin-left:.5em}
+section{padding:0 5vw 140px}
+h2{font-size:1.3rem;margin:1.4em 0 .8em}
+.griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.puntata{position:relative;border-radius:6px;overflow:hidden;cursor:pointer;background:#1a1a1a;transition:transform .2s;aspect-ratio:2/3;border:0;padding:0;color:inherit;text-align:left}
+.puntata:hover,.puntata:focus{transform:scale(1.04);z-index:2;outline:none}
+.puntata img{width:100%;height:100%;object-fit:cover;display:block}
+.puntata .velo{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.92));display:flex;flex-direction:column;justify-content:flex-end;padding:10px}
+.puntata .num{font-size:.72rem;color:var(--rosso);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.puntata .tit{font-weight:700;font-size:1rem;margin:.15em 0}
+.puntata .desc{font-size:.75rem;color:#cfcfcf;line-height:1.3}
+.puntata .dur{font-size:.72rem;color:var(--grigio);margin-top:.35em}
+.puntata .barra{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.2)}
+.puntata .barra i{display:block;height:100%;background:var(--rosso);width:0}
+.puntata.attiva{box-shadow:0 0 0 3px var(--rosso)}
+.lettore{position:fixed;left:0;right:0;bottom:0;background:rgba(20,20,22,.97);border-top:1px solid #2a2a2a;padding:10px 4vw 14px;display:none;z-index:10;backdrop-filter:blur(6px)}
+.lettore.su{display:block}
+.riga{display:flex;align-items:center;gap:14px}
+.riga img{width:44px;height:66px;object-fit:cover;border-radius:3px}
+.info{flex:1;min-width:0}
+.info .t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info .s{font-size:.8rem;color:var(--grigio)}
+.comandi button{background:none;border:0;color:#fff;font-size:1.05rem;cursor:pointer;padding:6px 8px;border-radius:4px}
+.comandi button.grande{font-size:1.6rem}
+.comandi button:hover{background:rgba(255,255,255,.1)}
+.tempo{display:flex;align-items:center;gap:10px;font-size:.75rem;color:var(--grigio);margin-top:6px}
+.tempo input{flex:1;accent-color:var(--rosso)}
+.porta{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:20;padding:20px}
+.porta[hidden]{display:none}
+.porta .scatola{background:#141414;border-radius:8px;padding:32px 28px;max-width:420px;width:100%;text-align:center}
+.porta input{width:100%;padding:.8em;font-size:1.1rem;border-radius:4px;border:1px solid #444;background:#222;color:#fff;text-align:center;letter-spacing:.15em;text-transform:uppercase;margin:1em 0}
+.porta .errore{color:#ff6b6b;min-height:1.2em;font-size:.9rem}
+footer{color:#666;font-size:.8rem;padding:0 5vw 140px}
+@media (max-width:600px){.griglia{grid-template-columns:repeat(2,1fr)}.bottone.secondario{margin:.6em 0 0}.comandi .facoltativo{display:none}}
+</style>
+</head>
+<body>
+<div class="porta" id="porta" hidden>
+  <div class="scatola">
+    <div class="marchio">Riservato ai lettori</div>
+    <h2 style="margin:.6em 0 .2em">Più vero di una serie</h2>
+    <p class="sotto" style="margin:0 auto">Scrivi il codice che hai ricevuto da Franco Zanghì dopo l'acquisto del libro.</p>
+    <input id="codice" autocomplete="off" placeholder="CODICE">
+    <div class="errore" id="errore"></div>
+    <button class="bottone" id="entra">Entra</button>
+  </div>
+</div>
+
+<header class="testata">
+  <div class="contenuto">
+    <img class="libro" src="img/copertina.jpg" alt="Copertina del libro Più vero di una serie">
+    <div>
+      <div class="marchio">Audiolibro · regalo per i lettori</div>
+      <h1>Più vero di una serie</h1>
+      <div class="dati"><b>L'Italia di un anno</b> · 15 capitoli · circa 4 ore · di Franco Zanghì</div>
+      <p class="sotto">Dicembre 2025 – novembre 2026, raccontati mese per mese come una serie. Tocca un capitolo per ascoltarlo: la pagina ricorda dove eri arrivato.</p>
+      <p><button class="bottone" id="riprendi">▶ Ascolta</button></p>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>Tutti i capitoli</h2>
+  <div class="griglia" id="griglia"></div>
+</section>
+<footer>© Franco Zanghì · L'audiolibro è un regalo riservato a chi ha acquistato il libro: per favore non diffondere questa pagina. Voce sintetica realizzata con l'intelligenza artificiale.</footer>
+
+<div class="lettore" id="lettore">
+  <div class="riga">
+    <img id="lMini" alt="">
+    <div class="info"><div class="t" id="lTit"></div><div class="s" id="lSot"></div></div>
+    <div class="comandi">
+      <button id="indietro" title="Indietro di 15 secondi">↺15</button>
+      <button class="grande" id="gioca" title="Riproduci o metti in pausa">▶</button>
+      <button id="avanti" title="Avanti di 30 secondi">30↻</button>
+      <button class="facoltativo" id="velocita" title="Velocità">1×</button>
+    </div>
+  </div>
+  <div class="tempo"><span id="ora">0:00</span><input type="range" id="pos" min="0" max="1000" value="0"><span id="tot">0:00</span></div>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+const CAP=[
+ ["c00","Prologo","Il direttore e la sua macchina",730],
+ ["c01","Capitolo 1 · Dicembre","Le storie che non finiscono a mezzanotte",813],
+ ["c02","Capitolo 2 · Gennaio","Il fuoco, la fiamma, la terra che si apre",1612],
+ ["c03","Capitolo 3 · Febbraio","I cinque cerchi, la canzone, la guerra",1285],
+ ["c04","Capitolo 4 · Marzo","La guerra lontana, le urne, i rigori",1236],
+ ["c05","Capitolo 5 · Aprile","L'amico americano, la grazia, la libertà",771],
+ ["c06","Capitolo 6 · Maggio","Il ricordo, la terra rossa, le urne dei sindaci",796],
+ ["c07","Capitolo 7 · Giugno","Ottant'anni, una stazione di servizio, un brano di Brancati",825],
+ ["c08","Capitolo 8 · Luglio","L'erba di Londra, il fuoco di Sicilia, le regole del voto",866],
+ ["c09","Capitolo 9 · Agosto","Le canzoni, la corsa, il paese in ferie",1097],
+ ["c10","Capitolo 10 · Settembre","Il record, i banchi, le bandiere a mezz'asta",943],
+ ["c11","Capitolo 11 · Ottobre","Il vento, la piazza, i veleni",1105],
+ ["c12","Capitolo 12 · Novembre","Il campione, i saluti, le domande",1648],
+ ["c13","Dicembre","Mentre tu leggi",460],
+ ["c14","Epilogo","Fine dell'anno",354]];
+const CODICI=["c0f0af4c13cc1ef4"]; // impronta del codice
+const $=id=>document.getElementById(id), A=$("audio");
+const mem={get:(k,d)=>{try{const v=localStorage.getItem("pvds_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+           set:(k,v)=>{try{localStorage.setItem("pvds_"+k,JSON.stringify(v))}catch(e){}}};
+function impronta(s){let h1=0x811c9dc5,h2=0x1b873593;s=s.trim().toUpperCase();for(const c of s){const x=c.charCodeAt(0);h1=Math.imul(h1^x,16777619)>>>0;h2=Math.imul(h2^x,2654435761)>>>0}return h1.toString(16).padStart(8,"0")+h2.toString(16).padStart(8,"0")}
+const ok=()=>{$("porta").hidden=true;mem.set("dentro",true)};
+if(!mem.get("dentro",false)){$("porta").hidden=false}
+$("entra").onclick=()=>{CODICI.includes(impronta($("codice").value))?ok():$("errore").textContent="Codice non valido. Controlla e riprova."};
+$("codice").addEventListener("keydown",e=>{if(e.key==="Enter")$("entra").click()});
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")};
+const durTxt=s=>{const m=Math.round(s/60);return m<60?m+" min":Math.floor(m/60)+" h "+(m%60)+" min"};
+let cur=-1;
+const g=$("griglia");
+CAP.forEach((c,i)=>{const b=document.createElement("button");b.className="puntata";b.id="p"+i;
+ b.innerHTML=`<img loading="lazy" src="img/${c[0]}.jpg" alt=""><div class="velo"><div class="num">${c[1]}</div><div class="tit">${c[2]}</div><div class="dur">${durTxt(c[3])}</div></div><div class="barra"><i></i></div>`;
+ b.onclick=()=>apri(i,true);g.appendChild(b)});
+function aggiornaBarre(){CAP.forEach((c,i)=>{const p=mem.get("pos_"+c[0],0),f=mem.get("fine_"+c[0],false);$("p"+i).querySelector(".barra i").style.width=(f?100:Math.min(100,p/c[3]*100))+"%"})}
+function apri(i,parti){cur=i;const c=CAP[i];mem.set("ultimo",i);
+ document.querySelectorAll(".puntata").forEach(e=>e.classList.remove("attiva"));$("p"+i).classList.add("attiva");
+ A.src="audio/"+c[0]+".mp3";A.preload="metadata";$("lTit").textContent=c[2];$("lSot").textContent=c[1];$("lMini").src="img/"+c[0]+".jpg";$("tot").textContent=fmt(c[3]);
+ $("lettore").classList.add("su");const p=mem.get("pos_"+c[0],0),f=mem.get("fine_"+c[0],false);
+ A.addEventListener("loadedmetadata",()=>{if(!f&&p>5)A.currentTime=p},{once:true});
+ if(parti)A.play().catch(()=>{});
+ if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:c[2],artist:"Franco Zanghì",album:"Più vero di una serie · "+c[1],artwork:[{src:"img/"+c[0]+".jpg",sizes:"600x900",type:"image/jpeg"}]})}}
+$("riprendi").onclick=()=>apri(mem.get("ultimo",0),true);
+$("gioca").onclick=()=>{if(A.paused)A.play();else A.pause()};
+$("indietro").onclick=()=>A.currentTime=Math.max(0,A.currentTime-15);
+$("avanti").onclick=()=>A.currentTime=Math.min(A.duration||1e9,A.currentTime+30);
+const VEL=[1,1.25,1.5,0.85];let vi=0;$("velocita").onclick=()=>{vi=(vi+1)%VEL.length;A.playbackRate=VEL[vi];$("velocita").textContent=VEL[vi]+"×"};
+A.onplay=()=>{$("gioca").textContent="❚❚";A.playbackRate=VEL[vi]};A.onpause=()=>$("gioca").textContent="▶";
+let ult=0;A.ontimeupdate=()=>{const d=A.duration||CAP[cur][3];$("ora").textContent=fmt(A.currentTime);$("pos").value=A.currentTime/d*1000;
+ if(Date.now()-ult>4000){ult=Date.now();mem.set("pos_"+CAP[cur][0],A.currentTime);aggiornaBarre()}};
+$("pos").oninput=()=>{const d=A.duration||CAP[cur][3];A.currentTime=$("pos").value/1000*d};
+A.onended=()=>{mem.set("fine_"+CAP[cur][0],true);mem.set("pos_"+CAP[cur][0],0);aggiornaBarre();if(cur<CAP.length-1)apri(cur+1,true)};
+aggiornaBarre();
+</script>
+<script data-goatcounter="https://francozanghi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
