@@ -61,6 +61,18 @@ h2{font-size:1.3rem;margin:1.4em 0 .8em}
 .porta .scatola{background:#141414;border-radius:8px;padding:32px 28px;max-width:420px;width:100%;text-align:center}
 .porta input{width:100%;padding:.8em;font-size:1.1rem;border-radius:4px;border:1px solid #444;background:#222;color:#fff;text-align:center;letter-spacing:.15em;text-transform:uppercase;margin:1em 0}
 .porta .errore{color:#ff6b6b;min-height:1.2em;font-size:.9rem}
+.filo{max-width:640px;background:#141416;border:1px solid #2a2a2a;border-radius:8px;padding:18px 20px}
+.filo p{color:#cfcfcf;line-height:1.5;margin:.3em 0 .8em}
+.filo input,.filo textarea{width:100%;padding:.7em;font-size:1rem;border-radius:4px;border:1px solid #444;background:#222;color:#fff;font-family:inherit;margin-bottom:.6em}
+.filo textarea{min-height:110px;resize:vertical}
+.filo .nota{font-size:.75rem;color:#888}
+.filo .esito{font-size:.9rem;min-height:1.2em;margin:.4em 0}
+.msg{border-top:1px solid #2a2a2a;padding:.8em 0}
+.msg .q{white-space:pre-wrap}
+.msg .d{font-size:.72rem;color:#888}
+.msg .r{white-space:pre-wrap;margin-top:.5em;padding:.6em .8em;background:#1f1f22;border-left:3px solid var(--rosso);border-radius:4px}
+.msg .r b{color:var(--rosso);font-size:.8rem}
+.msg .attesa{font-size:.8rem;color:#888;margin-top:.3em}
 footer{color:#666;font-size:.8rem;padding:0 5vw 140px}
 @media (max-width:600px){.griglia{grid-template-columns:repeat(2,1fr)}.bottone.secondario{margin:.6em 0 0}.comandi .facoltativo{display:none}}
 </style>
@@ -94,6 +106,19 @@ footer{color:#666;font-size:.8rem;padding:0 5vw 140px}
 <section>
   <h2>Tutti i capitoli</h2>
   <div class="griglia" id="griglia"></div>
+</section>
+
+<section id="filo-sez" style="padding-bottom:40px">
+  <h2>Scrivi all'autore</h2>
+  <div class="filo">
+    <p>Un filo diretto con Franco Zanghì: un commento, una domanda, una correzione. Il messaggio lo legge solo lui, e la risposta compare qui sotto, su questo telefono.</p>
+    <input id="fNome" maxlength="60" placeholder="Il tuo nome (facoltativo)">
+    <textarea id="fTesto" maxlength="2000" placeholder="Scrivi qui il tuo messaggio"></textarea>
+    <button class="bottone" id="fInvia">Invia</button>
+    <div class="esito" id="fEsito"></div>
+    <div class="nota">Non lasciare numeri di telefono o dati personali. Il messaggio resta riservato e serve solo a risponderti. Le risposte si vedono soltanto dal telefono o dal computer da cui hai scritto.</div>
+    <div id="fLista"></div>
+  </div>
 </section>
 <footer>© Franco Zanghì · L'audiolibro è un regalo riservato a chi ha acquistato il libro: per favore non diffondere questa pagina. Voce sintetica realizzata con l'intelligenza artificiale.</footer>
 
@@ -186,6 +211,21 @@ function aiuto(t){let d=document.getElementById("aiuto");if(!d){d=document.creat
  d.innerHTML='<div class="scatola" style="text-align:left"><div class="marchio">Come installarla</div><p style="line-height:1.6;margin:1em 0">'+t+'</p><button class="bottone" onclick="this.closest(\'.porta\').hidden=true">Ho capito</button></div>';d.hidden=false}
 setTimeout(mostra,800);
 </script>
-<script data-goatcounter="https://francozanghi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://francozanghi.goatcounter.com/count" async src="//gc.zgo.at/count.js">
+// FILO DIRETTO CON L'AUTORE
+const FILO="https://script.google.com/macros/s/AKfycbzc09FQu31OP3k_ne4h_tgC5MQcxfjRWKrlx-r6BgIenML6DBN-C9jsswrl44df5lzNhg/exec";
+function filoId(){let i=mem.get("lettore",null);if(!i){const a=new Uint8Array(16);crypto.getRandomValues(a);i="L"+[...a].map(x=>x.toString(16).padStart(2,"0")).join("");mem.set("lettore",i)}return i}
+function esc(t){return String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function filoCarica(){fetch(FILO+"?id="+filoId()).then(r=>r.json()).then(d=>{const m=(d.messaggi||[]).slice().reverse();
+ $("fLista").innerHTML=m.map(x=>'<div class="msg"><div class="d">'+esc(x.data)+'</div><div class="q">'+esc(x.testo)+'</div>'+
+  (x.risposta?'<div class="r"><b>Franco Zanghì'+(x.data_risposta?' · '+esc(x.data_risposta):'')+'</b><br>'+esc(x.risposta)+'</div>':'<div class="attesa">In attesa di risposta</div>')+'</div>').join("")}).catch(()=>{})}
+$("fNome").value=mem.get("nome","");
+$("fInvia").onclick=()=>{const t=$("fTesto").value.trim(),n=$("fNome").value.trim();if(!t){$("fEsito").textContent="Scrivi prima il messaggio.";return}
+ $("fInvia").disabled=true;$("fEsito").textContent="Invio in corso…";mem.set("nome",n);
+ fetch(FILO,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({id:filoId(),nome:n,testo:t})})
+ .then(r=>r.json()).then(d=>{if(d.ok){$("fTesto").value="";$("fEsito").textContent="Messaggio inviato. Grazie! La risposta comparirà qui.";filoCarica()}else throw 0})
+ .catch(()=>{$("fEsito").textContent="Invio non riuscito, riprova tra poco."}).finally(()=>{$("fInvia").disabled=false})};
+filoCarica();
+</script>
 </body>
 </html>
