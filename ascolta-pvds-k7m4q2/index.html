@@ -166,14 +166,25 @@ A.onended=()=>{mem.set("fine_"+CAP[cur][0],true);mem.set("pos_"+CAP[cur][0],0);a
 aggiornaBarre();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 const solo=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
-const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const UA=navigator.userAgent, ios=/iphone|ipad|ipod/i.test(UA), android=/android/i.test(UA);
+const interno=/FBAN|FBAV|Instagram|WhatsApp|; wv\)/i.test(UA);
+const CHROME="intent://francozanghi.it/ascolta-pvds-k7m4q2/#Intent;scheme=https;package=com.android.chrome;end";
 let evInst=null;
-if(!solo){
- if(ios){$("istruzioni").innerHTML="Tocca il tasto <b>Condividi</b> in basso (il quadrato con la freccia), poi <b>Aggiungi alla schermata Home</b>.";$("installa").classList.add("su")}
- window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();evInst=e;$("istruzioni").innerHTML='<button class="bottone" id="bInst">Installa l\'app</button>';$("installa").classList.add("su");
-  $("bInst").onclick=()=>{evInst.prompt();evInst.userChoice.then(()=>$("installa").classList.remove("su"))}});
- if(/android/i.test(navigator.userAgent)&&!ios){setTimeout(()=>{if(!evInst){$("istruzioni").innerHTML="Apri il menu del browser (i tre puntini in alto) e scegli <b>Installa app</b> oppure <b>Aggiungi a schermata Home</b>.";$("installa").classList.add("su")}},3000)}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();evInst=e;mostra()});
+function mostra(){
+ if(solo||!(ios||android))return;
+ let h='<button class="bottone" id="bInst">📲 Installa l\'app sul telefono</button>';
+ if(android&&!evInst)h+='<div style="margin-top:.7em">Se il pulsante non funziona: <a class="bottone secondario" style="margin:.4em 0 0;display:inline-flex;text-decoration:none" href="'+CHROME+'">Apri in Chrome</a></div>';
+ $("istruzioni").innerHTML=h;$("installa").classList.add("su");
+ $("bInst").onclick=()=>{
+  if(evInst){evInst.prompt();evInst.userChoice.then(r=>{if(r.outcome==="accepted")$("installa").classList.remove("su")});return}
+  if(ios)aiuto("Tocca il tasto <b>Condividi</b> in fondo allo schermo (il quadrato con la freccia verso l'alto), scorri e scegli <b>Aggiungi alla schermata Home</b>, poi <b>Aggiungi</b>.<br><br>Se la pagina è aperta dentro WhatsApp o Facebook, prima tocca i tre puntini o il simbolo della bussola e scegli <b>Apri in Safari</b>.");
+  else aiuto("Se la pagina è aperta dentro WhatsApp o Facebook, tocca <b>Apri in Chrome</b> qui sotto e poi di nuovo <b>Installa</b>.<br><br>Se sei già in Chrome: tocca i <b>tre puntini</b> in alto a destra e scegli <b>Installa app</b> oppure <b>Aggiungi a schermata Home</b>.<br><br><a class=\"bottone\" style=\"text-decoration:none;display:inline-flex\" href=\""+CHROME+"\">Apri in Chrome</a>");
+ };
 }
+function aiuto(t){let d=document.getElementById("aiuto");if(!d){d=document.createElement("div");d.id="aiuto";d.className="porta";document.body.appendChild(d)}
+ d.innerHTML='<div class="scatola" style="text-align:left"><div class="marchio">Come installarla</div><p style="line-height:1.6;margin:1em 0">'+t+'</p><button class="bottone" onclick="this.closest(\'.porta\').hidden=true">Ho capito</button></div>';d.hidden=false}
+setTimeout(mostra,800);
 </script>
 <script data-goatcounter="https://francozanghi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
