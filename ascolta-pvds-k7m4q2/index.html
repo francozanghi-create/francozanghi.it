@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="apple-touch-icon" href="img/icona192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Più vero">
 <title>Più vero di una serie — l'audiolibro</title>
 <style>
 :root{--rosso:#e50914;--fondo:#0b0b0d;--testo:#f2f2f2;--grigio:#a3a3a3}
@@ -50,6 +55,9 @@ h2{font-size:1.3rem;margin:1.4em 0 .8em}
 .tempo input{flex:1;accent-color:var(--rosso)}
 .porta{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:20;padding:20px}
 .porta[hidden]{display:none}
+.installa{display:none;margin-top:.8em;background:#1f1f22;border:1px solid #333;border-radius:6px;padding:.8em 1em;font-size:.9rem;color:#ddd;max-width:560px}
+.installa.su{display:block}
+.installa button{margin-top:.5em}
 .porta .scatola{background:#141414;border-radius:8px;padding:32px 28px;max-width:420px;width:100%;text-align:center}
 .porta input{width:100%;padding:.8em;font-size:1.1rem;border-radius:4px;border:1px solid #444;background:#222;color:#fff;text-align:center;letter-spacing:.15em;text-transform:uppercase;margin:1em 0}
 .porta .errore{color:#ff6b6b;min-height:1.2em;font-size:.9rem}
@@ -78,6 +86,7 @@ footer{color:#666;font-size:.8rem;padding:0 5vw 140px}
       <div class="dati"><b>L'Italia di un anno</b> · 15 capitoli · circa 4 ore · di Franco Zanghì</div>
       <p class="sotto">Dicembre 2025 – novembre 2026, raccontati mese per mese come una serie. Tocca un capitolo per ascoltarlo: la pagina ricorda dove eri arrivato.</p>
       <p><button class="bottone" id="riprendi">▶ Ascolta</button></p>
+      <div class="installa" id="installa"><b>Mettila sul telefono come un'app</b><div id="istruzioni"></div></div>
     </div>
   </div>
 </header>
@@ -155,6 +164,16 @@ let ult=0;A.ontimeupdate=()=>{const d=A.duration||CAP[cur][3];$("ora").textConte
 $("pos").oninput=()=>{const d=A.duration||CAP[cur][3];A.currentTime=$("pos").value/1000*d};
 A.onended=()=>{mem.set("fine_"+CAP[cur][0],true);mem.set("pos_"+CAP[cur][0],0);aggiornaBarre();if(cur<CAP.length-1)apri(cur+1,true)};
 aggiornaBarre();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+const solo=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+let evInst=null;
+if(!solo){
+ if(ios){$("istruzioni").innerHTML="Tocca il tasto <b>Condividi</b> in basso (il quadrato con la freccia), poi <b>Aggiungi alla schermata Home</b>.";$("installa").classList.add("su")}
+ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();evInst=e;$("istruzioni").innerHTML='<button class="bottone" id="bInst">Installa l\'app</button>';$("installa").classList.add("su");
+  $("bInst").onclick=()=>{evInst.prompt();evInst.userChoice.then(()=>$("installa").classList.remove("su"))}});
+ if(/android/i.test(navigator.userAgent)&&!ios){setTimeout(()=>{if(!evInst){$("istruzioni").innerHTML="Apri il menu del browser (i tre puntini in alto) e scegli <b>Installa app</b> oppure <b>Aggiungi a schermata Home</b>.";$("installa").classList.add("su")}},3000)}
+}
 </script>
 <script data-goatcounter="https://francozanghi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
