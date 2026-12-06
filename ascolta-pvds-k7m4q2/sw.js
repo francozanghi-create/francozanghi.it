@@ -1,4 +1,4 @@
-const C="pvds-v3",BASE=["./","index.html","img/copertina.jpg","img/sfondo.jpg","img/icona192.png"];
+const C="pvds-v4",BASE=["./","index.html","img/copertina.jpg","img/sfondo.jpg","img/icona192.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(BASE)));self.skipWaiting()});
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);

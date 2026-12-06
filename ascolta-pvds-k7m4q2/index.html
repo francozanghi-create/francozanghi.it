@@ -183,12 +183,23 @@ $("gioca").onclick=()=>{if(A.paused)A.play();else A.pause()};
 $("indietro").onclick=()=>A.currentTime=Math.max(0,A.currentTime-15);
 $("avanti").onclick=()=>A.currentTime=Math.min(A.duration||1e9,A.currentTime+30);
 const VEL=[1,1.25,1.5,0.85];let vi=0;$("velocita").onclick=()=>{vi=(vi+1)%VEL.length;A.playbackRate=VEL[vi];$("velocita").textContent=VEL[vi]+"×"};
-A.onplay=()=>{$("gioca").textContent="❚❚";A.playbackRate=VEL[vi]};A.onpause=()=>$("gioca").textContent="▶";
+A.onplay=()=>{$("gioca").textContent="❚❚";if(A.playbackRate!==VEL[vi])A.playbackRate=VEL[vi]};A.onpause=()=>$("gioca").textContent="▶";
 let ult=0;A.ontimeupdate=()=>{const d=A.duration||CAP[cur][3];$("ora").textContent=fmt(A.currentTime);$("pos").value=A.currentTime/d*1000;
  if(Date.now()-ult>4000){ult=Date.now();mem.set("pos_"+CAP[cur][0],A.currentTime);aggiornaBarre()}};
 $("pos").oninput=()=>{const d=A.duration||CAP[cur][3];A.currentTime=$("pos").value/1000*d};
 A.onended=()=>{mem.set("fine_"+CAP[cur][0],true);mem.set("pos_"+CAP[cur][0],0);aggiornaBarre();if(cur<CAP.length-1)apri(cur+1,true)};
 aggiornaBarre();
+// comandi della schermata di blocco (iPhone e Android)
+if("mediaSession" in navigator){const ms=navigator.mediaSession,h=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
+ h("play",()=>{if(cur<0)apri(mem.get("ultimo",0),true);else A.play().catch(()=>{})});
+ h("pause",()=>A.pause());
+ h("seekbackward",d=>{A.currentTime=Math.max(0,A.currentTime-((d&&d.seekOffset)||15))});
+ h("seekforward",d=>{A.currentTime=Math.min(A.duration||1e9,A.currentTime+((d&&d.seekOffset)||30))});
+ h("seekto",d=>{if(d&&d.seekTime!=null)A.currentTime=d.seekTime});
+ h("previoustrack",()=>{if(cur>0)apri(cur-1,true)});
+ h("nexttrack",()=>{if(cur<CAP.length-1)apri(cur+1,true)});
+ A.addEventListener("play",()=>{try{ms.playbackState="playing"}catch(e){}});
+ A.addEventListener("pause",()=>{try{ms.playbackState="paused"}catch(e){}});}
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 const solo=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 const UA=navigator.userAgent, ios=/iphone|ipad|ipod/i.test(UA), android=/android/i.test(UA);
