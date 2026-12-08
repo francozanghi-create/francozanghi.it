@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I libri di Franco Zanghì</title>
+  <meta name="description" content="I libri di Franco Zanghì: guide, racconti e inchieste, disponibili in versione cartacea e in ebook. Alcuni hanno anche l'audiolibro.">
+  <link rel="stylesheet" href="stile.css">
+  <style>
+    .libri-griglia{display:grid;gap:2rem;margin:1.5rem 0}
+    .libro{display:grid;grid-template-columns:160px 1fr;gap:1.25rem;align-items:start;padding-bottom:1.5rem;border-bottom:1px solid #ddd}
+    .libro img{width:100%;height:auto;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+    .libro h2{margin:0 0 .25rem;font-size:1.25rem}
+    .libro .sotto{font-size:.9rem;color:#555;margin:0 0 .6rem}
+    .libro .stato{display:inline-block;font-size:.8rem;padding:.15rem .5rem;background:#eee;margin-bottom:.6rem}
+    @media (max-width:600px){.libro{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+  <header class="testata">
+    <h1><a href="index.html">Franco Zanghì</a></h1>
+    <p class="occhiello">Analisi, cronaca e politica internazionale</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Prima pagina</a>
+    <a href="geopolitica.html">Geopolitica</a>
+    <a href="politica-italiana.html">Politica italiana</a>
+    <a href="cronaca.html">Cronaca</a>
+    <a href="attualita.html">Attualità</a>
+    <a href="sicilia.html">Sicilia</a>
+    <a href="mafia-antimafia.html">Mafia e antimafia</a>
+    <a href="economia.html">Economia</a>
+    <a href="video.html">Video</a>
+    <a href="chi-sono.html">Chi sono</a>
+  </nav>
+
+  <main class="principale">
+    <h1>I libri di Franco Zanghì</h1>
+    <p>Libri pubblicati in proprio, in versione cartacea e in ebook. Per alcuni c'è anche l'audiolibro.</p>
+
+    <div class="libri-griglia">
+
+      <article class="libro">
+        <a href="#"><img src="libri/copertine/oltre-la-transiberiana.png" alt="Copertina di Oltre la transiberiana"></a>
+        <div>
+          <h2>Oltre la transiberiana</h2>
+          <p class="sotto">Quindicimila chilometri di storie</p>
+          <p class="stato">Audiolibro in arrivo</p>
+          <p>Un viaggio in treno da Palermo a Pechino. Il motivo del viaggio è girare immagini e raccogliere informazioni per un documentario, ma le emozioni e le riflessioni sono diventate così forti che sarebbe stato un peccato non registrarle.</p>
+        </div>
+      </article>
+
+      <article class="libro">
+        <a href="#"><img src="libri/copertine/advanced-hydroponics.png" alt="Copertina di Advanced Hydroponics"></a>
+        <div>
+          <h2>Advanced Hydroponics</h2>
+          <p class="sotto">Techniques, Systems, and Benefits for Innovative and Healthy Cultivation</p>
+          <p class="stato">Solo cartaceo</p>
+          <p>Edizione in inglese. Il libro raccoglie le tecniche e i sistemi più avanzati di coltivazione idroponica, con i benefici per l'ambiente e per la salute.</p>
+        </div>
+      </article>
+
+      <article class="libro">
+        <a href="#"><img src="libri/copertine/coltivare-senza-terra.png" alt="Copertina di Coltivare Senza Terra"></a>
+        <div>
+          <h2>Coltivare Senza Terra</h2>
+          <p class="sotto">Guida pratica all'idroponica per principianti</p>
+          <p class="stato">Solo cartaceo</p>
+          <p>Una guida pratica all'idroponica e all'aeroponica, con la storia personale dell'autore e la costruzione della Torre Eoliana, un giardino verticale che unisce le due tecniche.</p>
+        </div>
+      </article>
+
+      <article class="libro">
+        <a href="#"><img src="libri/copertine/michele-sindona.png" alt="Copertina di Michele Sindona, il potere come condanna"></a>
+        <div>
+          <h2>Michele Sindona: il potere come condanna</h2>
+          <p class="sotto">Franco Zanghi</p>
+          <p>Un'inchiesta tra i misteri d'Italia, la finanza oscura e la fine di uno dei personaggi più controversi del Novecento, dal carcere di Voghera al crack della Banca Privata Italiana.</p>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+</body>
+</html>
