@@ -330,6 +330,9 @@ def menu(attiva=""):
         voci.append(f'    <a href="{slug}.html"{cl}>{nome}</a>')
     cl = ' class="attiva"' if attiva == "video" else ""
     voci.append(f'    <a href="video.html"{cl}>Video</a>')
+    # Pagina dei libri: scritta a mano l'8 dicembre 2026 (libri.html), qui
+    # solo la voce del menu, perche' la rigenerazione non la cancelli.
+    voci.append('    <a href="libri.html">Libri</a>')
     cl = ' class="attiva"' if attiva == "chi-sono" else ""
     voci.append(f'    <a href="chi-sono.html"{cl}>Chi sono</a>')
     return "\n".join(voci)
