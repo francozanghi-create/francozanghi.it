@@ -31,12 +31,16 @@ SEZIONI = [
 
 # La sesta sezione porta sotto il titolo il marchio della pagina che la alimenta
 # (protocollo sito 12.0.1, dal 6 novembre 2026).
-MARCHIO_SEZIONE = {"mafia-antimafia": "Gli Eroi dell'Abisso"}
+MARCHIO_SEZIONE = {"mafia-antimafia": "Scenari Criminali"}   # 31-12-2026 (ordine di Franco del 29-12): prima Gli Eroi dell'Abisso
 
 # Pagine Facebook dei canali, per la riga in fondo all'articolo.
+# 31-12-2026: la Pagina Gli Eroi dell'Abisso si chiama Scenari Criminali; il campo canale accetta i due nomi,
+# cosi' gli articoli gia' usciti non perdono la riga, e si mostra sempre il nome nuovo.
 PAGINA_CANALE = {
-    "Gli Eroi dell'Abisso": "https://www.facebook.com/profile.php?id=61589521568216",
+    "Scenari Criminali": "https://www.facebook.com/scenaricriminali",
+    "Gli Eroi dell'Abisso": "https://www.facebook.com/scenaricriminali",
 }
+NOME_CANALE = {"Gli Eroi dell'Abisso": "Scenari Criminali"}
 SLUG_DI = {nome: slug for slug, nome in SEZIONI}
 
 
@@ -530,7 +534,7 @@ for _giro_art, n in enumerate(notizie):
         dalla_pagina = (
             '    <p class="dalla-pagina" style="margin:18px 0 0;font-size:15px;color:var(--grigio)">'
             f'Questo articolo nasce dalla pagina <a href="{_ind}" rel="noopener">'
-            f'{html.escape(n["canale"])}</a>, dove la stessa storia \u00e8 raccontata in video.</p>\n')
+            f'{html.escape(NOME_CANALE.get(n["canale"], n["canale"]))}</a>, dove la stessa storia \u00e8 raccontata in video.</p>\n')
 
     _slug = SLUG_DI.get(n["sezione"], "")
     _occhiello = (f'<a class="sezione" href="{_slug}.html">{n["sezione"]}</a>'
